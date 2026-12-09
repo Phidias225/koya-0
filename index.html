@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123c52">
+  <title>Koya — Voyagez l’esprit tranquille</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+  <header class="topbar">
+    <a class="brand" href="#" data-route="home" aria-label="Koya, accueil">
+      <span class="brand-mark" aria-hidden="true">K</span><span>Koya</span>
+    </a>
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a href="#home" data-route="home">Accueil</a>
+      <a href="#stays" data-route="stays">Hébergements</a>
+      <a href="#how" data-route="how">Comment ça marche</a>
+    </nav>
+    <div class="top-actions">
+      <span id="session-label" class="session-label">Bienvenue</span>
+      <button class="btn btn-outline btn-small" id="login-open">Connexion</button>
+      <button class="btn btn-primary btn-small" id="signup-open">Créer un compte</button>
+      <button class="btn btn-outline btn-small hidden" id="logout">Déconnexion</button>
+      <button class="icon-btn mobile-menu" id="mobile-menu" aria-label="Ouvrir le menu">☰</button>
+    </div>
+  </header>
+
+  <main id="app">
+    <section class="hero" id="home-view">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> L’hospitalité, simplement</span>
+        <h1>Votre prochaine escale commence <em>ici.</em></h1>
+        <p>Découvrez des hébergements à Oumé et réservez en toute sérénité. Vous payez directement à l’établissement, à votre arrivée.</p>
+        <form id="search-form" class="search-panel">
+          <label class="search-field"><span>Destination</span><input id="search-destination" value="Oumé" placeholder="Ville ou destination"></label>
+          <label class="search-field"><span>Arrivée</span><input id="search-checkin" type="date"></label>
+          <label class="search-field"><span>Départ</span><input id="search-checkout" type="date"></label>
+          <label class="search-field guests-field"><span>Voyageurs</span><select id="search-guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+          <button class="btn btn-orange search-submit" type="submit">Rechercher <span>→</span></button>
+        </form>
+        <div class="hero-note"><span>✓</span> Demande sans paiement en ligne <span class="note-divider">·</span> Confirmation par l’hôtel</div>
+      </div>
+      <div class="hero-art" aria-label="Illustration d'un séjour">
+        <div class="art-sun"></div><div class="art-hill hill-back"></div><div class="art-hill hill-front"></div>
+        <div class="art-house"><div class="house-roof"></div><div class="house-body"><div class="house-window"></div><div class="house-door"></div></div></div>
+        <div class="art-palm palm-one"><i></i><i></i><i></i><i></i><b></b></div>
+        <div class="art-palm palm-two"><i></i><i></i><i></i><i></i><b></b></div>
+        <div class="art-label"><span class="art-label-icon">✦</span><span><b>Une escale à votre rythme</b><small>Bienvenue à Oumé</small></span></div>
+      </div>
+    </section>
+
+    <section class="section stays-section" id="stays-view">
+      <div class="section-heading">
+        <div><span class="eyebrow">SÉLECTION KOYA</span><h2>Des lieux où se sentir bien</h2><p>Découvrez les hébergements de notre démonstration à Oumé.</p></div>
+        <div class="filter-row">
+          <label class="filter-search"><span>⌕</span><input id="stay-search" placeholder="Nom ou quartier" aria-label="Rechercher un hébergement"></label>
+          <select id="stay-sort" aria-label="Trier les hébergements"><option value="recommended">Recommandés</option><option value="price-asc">Prix croissant</option><option value="price-desc">Prix décroissant</option></select>
+        </div>
+      </div>
+      <div id="stay-grid" class="stay-grid"></div>
+      <p id="empty-stays" class="empty-state hidden">Aucun hébergement ne correspond à votre recherche.</p>
+    </section>
+
+    <section class="how-section" id="how-view">
+      <div class="section-heading centered"><span class="eyebrow">SIMPLE COMME BONJOUR</span><h2>Réserver, sans complication</h2><p>Vous gardez le contrôle à chaque étape.</p></div>
+      <div class="steps-grid">
+        <article class="step"><span class="step-number">01</span><div class="step-icon">⌕</div><h3>Trouvez votre séjour</h3><p>Comparez les hébergements, les chambres et les informations utiles.</p></article>
+        <article class="step"><span class="step-number">02</span><div class="step-icon">✉</div><h3>Envoyez une demande</h3><p>Choisissez vos dates et transmettez votre demande à l’établissement.</p></article>
+        <article class="step"><span class="step-number">03</span><div class="step-icon">✓</div><h3>Attendez la confirmation</h3><p>L’hôtel confirme votre demande. Le paiement se fait à votre arrivée.</p></article>
+      </div>
+    </section>
+
+    <section id="workspace" class="workspace hidden"></section>
+  </main>
+
+  <footer class="footer"><a class="brand footer-brand" href="#" data-route="home"><span class="brand-mark">K</span><span>Koya</span></a><p>Voyagez l’esprit tranquille.</p><small>Prototype frontend — données de démonstration uniquement.</small></footer>
+
+  <dialog id="login-dialog" class="modal">
+    <form method="dialog" class="modal-close-form"><button class="icon-btn" aria-label="Fermer">×</button></form>
+    <div class="modal-head"><span class="eyebrow">ESPACE KOYA</span><h2>Connectez-vous</h2><p>Choisissez un profil de démonstration pour explorer les espaces.</p></div>
+    <div class="demo-profiles">
+      <button class="profile-option" data-login="admin"><span class="profile-symbol">✦</span><span><b>Administrateur</b><small>Supervision et modération</small></span><span>→</span></button>
+      <button class="profile-option" data-login="hotel"><span class="profile-symbol">⌂</span><span><b>Hôtel partenaire</b><small>Établissement et demandes</small></span><span>→</span></button>
+      <button class="profile-option" data-login="client"><span class="profile-symbol">☺</span><span><b>Client</b><small>Recherche et réservations</small></span><span>→</span></button>
+    </div>
+    <p class="modal-footnote">Connexion simulée. Aucun mot de passe n’est nécessaire.</p>
+  </dialog>
+
+  <dialog id="detail-dialog" class="modal detail-modal"></dialog>
+  <dialog id="action-dialog" class="modal action-modal"></dialog>
+</body>
+</html>
